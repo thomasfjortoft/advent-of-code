@@ -71,8 +71,54 @@ func part1(input string) int {
 }
 
 func part2(input string) int {
+	values := parseInput(input)
+	positionsMap := make(map[string][]pos)
+	var visited = make(map[pos]bool)
+	for r, row := range values {
+		for c, value := range row {
+			if _, ok := visited[pos{r, c}]; ok {
+				continue
+			}
+			var queue []pos
+			queue = append(queue, pos{r, c})
+			mapKey := string(value) + strconv.Itoa(r) + strconv.Itoa(c)
+			var singleVisited = make(map[pos]bool)
 
-	return 0
+			for len(queue) > 0 {
+				currentPos := queue[0]
+				queue = queue[1:]
+				singleVisited[currentPos] = true
+				positionsMap[mapKey] = append(positionsMap[mapKey], currentPos)
+				for _, move := range []pos{{1, 0}, {0, 1}, {-1, 0}, {0, -1}} {
+					nextPos := pos{currentPos.row + move.row, currentPos.col + move.col}
+					if nextPos.row >= 0 && nextPos.row < len(values) &&
+						nextPos.col >= 0 && nextPos.col < len(values[currentPos.row]) {
+						if (values[nextPos.row][nextPos.col] == values[currentPos.row][currentPos.col] && !singleVisited[pos{nextPos.row, nextPos.col}] && !visited[nextPos]) {
+							queue = append(queue, pos{nextPos.row, nextPos.col})
+							visited[nextPos] = true
+						}
+					}
+				}
+			}
+		}
+	}
+
+	sum := 0
+	for _, positions := range positionsMap {
+		perimeter := 0
+		for _, p := range positions {
+			for _, move := range []pos{{1, 0}, {0, 1}, {-1, 0}, {0, -1}} {
+				neighbor := pos{p.row + move.row, p.col + move.col}
+				if !contains(positions, neighbor) {
+					perimeter++
+				}
+			}
+		}
+		
+		sum += perimeter * len(positions)
+	}
+
+	return sum
 }
 
 func parseInput(input string) [][]rune {
