@@ -13,3 +13,7 @@ Solving this year in golang. I know the language, but it has been some time sinc
 ## 2024
 
 One more year with go
+
+## 2026
+
+It's been a while since I wrote any go, so this will be fun.
