@@ -1,8 +1,13 @@
 package main
 
 import (
+	"cmp"
 	"fmt"
+	"maps"
 	"os"
+	"slices"
+	"strconv"
+	"strings"
 	"time"
 )
 
@@ -21,9 +26,31 @@ func main() {
 }
 
 func part1(input string) int {
-	return 0
+	sortedList := convertAndSortAscList(input)
+	return sortedList[0] * sortedList[1] * sortedList[2]
 }
 
 func part2(input string) int {
-	return 0
+	sortedList := convertAndSortAscList(input)
+	lengthOfList := len(sortedList)
+	return sortedList[lengthOfList-1] * sortedList[lengthOfList-2] * sortedList[lengthOfList-3]
+}
+
+func convertAndSortAscList(input string) []int {
+	commonListCount := make(map[int]int)
+	for _, key := range strings.Split(input, "\n") {
+		number, _ := strconv.Atoi(key)
+		_, ok := commonListCount[number]
+		if !ok {
+			commonListCount[number] = 1
+			continue
+		}
+		commonListCount[number]++
+	}
+
+	keys := slices.SortedFunc(maps.Keys(commonListCount), func(a, b int) int {
+		return cmp.Compare(commonListCount[b], commonListCount[a])
+	})
+
+	return keys
 }

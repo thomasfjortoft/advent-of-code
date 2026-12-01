@@ -12,7 +12,7 @@ func Test_part1(t *testing.T) {
 		input string
 		want  int
 	}{
-		{"actual", string(input), 24000},
+		{"actual", string(input), 186276},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -30,7 +30,7 @@ func Test_part2(t *testing.T) {
 		input string
 		want  int
 	}{
-		{"actual", string(input), 45000},
+		{"actual", string(input), 193050},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
